@@ -4,8 +4,6 @@ end
 
 set -U fish_greeting
 
-source (brew --prefix asdf)/libexec/asdf.fish
-
 set -gx PATH $HOME/.asdf/shims $PATH
 
 source (brew --prefix)/opt/fzf/shell/key-bindings.fish
@@ -35,7 +33,7 @@ set -gx EDITOR nvim
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 
-source "$HOME/.cargo/env.fish"
+test -f "$HOME/.cargo/env.fish" && source "$HOME/.cargo/env.fish"
 
 set -gx PATH "$HOME/.local/share/bob/nvim-bin" $PATH
 export PATH="$HOME/.local/bin:$PATH"

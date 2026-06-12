@@ -5,7 +5,7 @@ brew-dump:
 	brew bundle dump --file=Brewfile --force
 
 brew-install:
-	brew bundle install --file=Brewfile --no-lock
+	brew bundle install --file=Brewfile
 
 sync-symlinks:
 	mkdir -p ~/.config/wezterm
@@ -47,5 +47,31 @@ nvim-status:
 	fi
 
 install-tmux-plugin-manager:
-	- mkdir ~/.tmux
-	git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+	@if [ -d "$$HOME/.tmux/plugins/tpm" ]; then \
+		echo "[ok]    TPM already installed"; \
+	else \
+		mkdir -p "$$HOME/.tmux/plugins" && \
+		git clone https://github.com/tmux-plugins/tpm "$$HOME/.tmux/plugins/tpm" && \
+		echo "[ok]    TPM installed"; \
+	fi
+	@echo "[info]  Installing TPM plugins..."
+	@"$$HOME/.tmux/plugins/tpm/bin/install_plugins"
+	@echo "[ok]    TPM plugins installed"
+
+set-default-shell:
+	@FISH_PATH=$$(command -v fish 2>/dev/null) && \
+	if [ -z "$$FISH_PATH" ]; then \
+		echo "[warn]  fish not found, skipping"; \
+	else \
+		if ! grep -qF "$$FISH_PATH" /etc/shells; then \
+			echo "[info]  Adding fish to /etc/shells..."; \
+			echo "$$FISH_PATH" | sudo tee -a /etc/shells; \
+		fi; \
+		if [ "$$SHELL" != "$$FISH_PATH" ]; then \
+			echo "[info]  Setting fish as default shell..."; \
+			chsh -s "$$FISH_PATH"; \
+			echo "[ok]    Default shell changed to fish — re-login to apply"; \
+		else \
+			echo "[ok]    Fish is already the default shell"; \
+		fi; \
+	fi

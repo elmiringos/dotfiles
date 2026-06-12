@@ -1,3 +1,7 @@
+command = /opt/homebrew/bin/fish
+login-shell = false
+shell-integration = detect
+
 font-family = Anonymous Pro
 font-style = Bold
 font-size = 16
