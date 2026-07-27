@@ -17,7 +17,6 @@
 		"red": "#dc322f",
 		"yellow": "#b58900",
 		"coral": "#d97757",
-		"userMsgBg": "#eee8d5",
 		"customMsgBg": "#ece4cf",
 		"toolPendingBg": "#eee8d5",
 		"toolSuccessBg": "#e9efd5",
@@ -37,7 +36,7 @@
 		"thinkingText": "muted",
 
 		"selectedBg": "selectedBg",
-		"userMessageBg": "userMsgBg",
+		"userMessageBg": "",
 		"userMessageText": "",
 		"customMessageBg": "customMsgBg",
 		"customMessageText": "",
