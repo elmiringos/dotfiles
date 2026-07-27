@@ -26,7 +26,7 @@
 	"colors": {
 		"accent": "coral",
 		"border": "muted",
-		"borderAccent": "coral",
+		"borderAccent": "secondaryText",
 		"borderMuted": "dim",
 		"success": "green",
 		"error": "red",
@@ -55,9 +55,9 @@
 		"mdCodeBlock": "secondaryText",
 		"mdCodeBlockBorder": "dim",
 		"mdQuote": "muted",
-		"mdQuoteBorder": "coral",
+		"mdQuoteBorder": "dim",
 		"mdHr": "dim",
-		"mdListBullet": "coral",
+		"mdListBullet": "muted",
 
 		"toolDiffAdded": "green",
 		"toolDiffRemoved": "red",
@@ -70,7 +70,7 @@
 		"syntaxString": "green",
 		"syntaxNumber": "yellow",
 		"syntaxType": "emphasis",
-		"syntaxOperator": "red",
+		"syntaxOperator": "secondaryText",
 		"syntaxPunctuation": "muted",
 
 		"thinkingOff": "muted",
