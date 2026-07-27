@@ -16,7 +16,7 @@
 		"green": "#859900",
 		"red": "#dc322f",
 		"yellow": "#b58900",
-		"violet": "#6c71c4",
+		"orange": "#cb4b16",
 		"userMsgBg": "#eee8d5",
 		"customMsgBg": "#ece4cf",
 		"toolPendingBg": "#eee8d5",
@@ -24,9 +24,9 @@
 		"toolErrorBg": "#f4e2dc"
 	},
 	"colors": {
-		"accent": "blue",
+		"accent": "orange",
 		"border": "muted",
-		"borderAccent": "blue",
+		"borderAccent": "orange",
 		"borderMuted": "dim",
 		"success": "green",
 		"error": "red",
@@ -41,7 +41,7 @@
 		"userMessageText": "",
 		"customMessageBg": "customMsgBg",
 		"customMessageText": "",
-		"customMessageLabel": "blue",
+		"customMessageLabel": "orange",
 		"toolPendingBg": "toolPendingBg",
 		"toolSuccessBg": "toolSuccessBg",
 		"toolErrorBg": "toolErrorBg",
@@ -51,20 +51,20 @@
 		"mdHeading": "emphasis",
 		"mdLink": "cyan",
 		"mdLinkUrl": "muted",
-		"mdCode": "blue",
+		"mdCode": "orange",
 		"mdCodeBlock": "secondaryText",
 		"mdCodeBlockBorder": "dim",
 		"mdQuote": "muted",
-		"mdQuoteBorder": "blue",
+		"mdQuoteBorder": "orange",
 		"mdHr": "dim",
-		"mdListBullet": "blue",
+		"mdListBullet": "orange",
 
 		"toolDiffAdded": "green",
 		"toolDiffRemoved": "red",
 		"toolDiffContext": "muted",
 
 		"syntaxComment": "muted",
-		"syntaxKeyword": "blue",
+		"syntaxKeyword": "orange",
 		"syntaxFunction": "cyan",
 		"syntaxVariable": "fg",
 		"syntaxString": "green",
@@ -77,10 +77,10 @@
 		"thinkingMinimal": "secondaryText",
 		"thinkingLow": "cyan",
 		"thinkingMedium": "blue",
-		"thinkingHigh": "violet",
+		"thinkingHigh": "orange",
 		"thinkingXhigh": "emphasis",
 
-		"bashMode": "blue"
+		"bashMode": "orange"
 	},
 	"export": {
 		"pageBg": "#fdf6e3",
