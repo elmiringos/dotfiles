@@ -16,7 +16,7 @@
 		"green": "#859900",
 		"red": "#dc322f",
 		"yellow": "#b58900",
-		"orange": "#cb4b16",
+		"coral": "#d97757",
 		"userMsgBg": "#eee8d5",
 		"customMsgBg": "#ece4cf",
 		"toolPendingBg": "#eee8d5",
@@ -24,9 +24,9 @@
 		"toolErrorBg": "#f4e2dc"
 	},
 	"colors": {
-		"accent": "orange",
+		"accent": "coral",
 		"border": "muted",
-		"borderAccent": "orange",
+		"borderAccent": "coral",
 		"borderMuted": "dim",
 		"success": "green",
 		"error": "red",
@@ -41,7 +41,7 @@
 		"userMessageText": "",
 		"customMessageBg": "customMsgBg",
 		"customMessageText": "",
-		"customMessageLabel": "orange",
+		"customMessageLabel": "coral",
 		"toolPendingBg": "toolPendingBg",
 		"toolSuccessBg": "toolSuccessBg",
 		"toolErrorBg": "toolErrorBg",
@@ -51,20 +51,20 @@
 		"mdHeading": "emphasis",
 		"mdLink": "cyan",
 		"mdLinkUrl": "muted",
-		"mdCode": "orange",
+		"mdCode": "coral",
 		"mdCodeBlock": "secondaryText",
 		"mdCodeBlockBorder": "dim",
 		"mdQuote": "muted",
-		"mdQuoteBorder": "orange",
+		"mdQuoteBorder": "coral",
 		"mdHr": "dim",
-		"mdListBullet": "orange",
+		"mdListBullet": "coral",
 
 		"toolDiffAdded": "green",
 		"toolDiffRemoved": "red",
 		"toolDiffContext": "muted",
 
 		"syntaxComment": "muted",
-		"syntaxKeyword": "orange",
+		"syntaxKeyword": "coral",
 		"syntaxFunction": "cyan",
 		"syntaxVariable": "fg",
 		"syntaxString": "green",
@@ -77,10 +77,10 @@
 		"thinkingMinimal": "secondaryText",
 		"thinkingLow": "cyan",
 		"thinkingMedium": "blue",
-		"thinkingHigh": "orange",
+		"thinkingHigh": "coral",
 		"thinkingXhigh": "emphasis",
 
-		"bashMode": "orange"
+		"bashMode": "coral"
 	},
 	"export": {
 		"pageBg": "#fdf6e3",
