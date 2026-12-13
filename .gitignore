@@ -1,0 +1,3 @@
+# Machine-local Git identity settings.
+/gitconfig.local
+/gitconfig-work

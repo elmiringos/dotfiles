@@ -8,13 +8,17 @@ brew-install:
 	brew bundle install --file=Brewfile
 
 sync-symlinks:
-	mkdir -p ~/.config/wezterm
 	ln -sf $(PWD)/wezterm.lua ~/.config/wezterm/wezterm.lua
 	mkdir -p ~/.config/ghostty
 	ln -sf $(PWD)/ghostty/config ~/.config/ghostty/config
 	ln -sf $(PWD)/tmux.conf ~/.tmux.conf
 	ln -sf $(PWD)/aliases ~/.aliases
 	ln -sf $(PWD)/gitconfig ~/.gitconfig
+	@for git_config_file in gitconfig.local gitconfig-work; do \
+		if [ -f "$(PWD)/$$git_config_file" ]; then \
+			ln -sf "$(PWD)/$$git_config_file" "$$HOME/.$$git_config_file"; \
+		fi; \
+	done
 	ln -sf $(PWD)/tool-versions ~/.tool-versions
 	mkdir -p ~/.config/fish/functions/
 	ln -sf $(PWD)/fish/config.fish ~/.config/fish/config.fish

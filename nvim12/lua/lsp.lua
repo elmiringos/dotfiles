@@ -1,3 +1,9 @@
+vim.filetype.add {
+  extension = {
+    brief = "brief",
+  },
+}
+
 require("mason-lspconfig").setup({
   ensure_installed = {
     "bashls",
@@ -23,7 +29,8 @@ local on_attach = function(_, bufnr)
   vim.keymap.set('n', 'gr', vim.lsp.buf.references, { buffer = bufnr, desc = 'Find references' })
 
   vim.keymap.set('n', 'K', vim.lsp.buf.hover, { buffer = bufnr, desc = 'Hover documentation' })
-  vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, { buffer = bufnr, desc = 'Signature help' })
+  -- Keep <C-k> available for vim-tmux-navigator after LSP attaches.
+  vim.keymap.set('n', '<leader>k', vim.lsp.buf.signature_help, { buffer = bufnr, desc = 'Signature help' })
 
   vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, { buffer = bufnr, desc = 'Rename symbol' })
   vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, { buffer = bufnr, desc = 'Code actions' })
@@ -53,6 +60,7 @@ vim.lsp.config.gopls = {
       analyses = {
         unusedparams = true,
       },
+      buildFlags = { '-tags=integration' },
     },
   },
 }
@@ -154,6 +162,25 @@ vim.lsp.config.pyright = {
   },
 }
 
+-- Configure briefls (Brief Language Server - Avito PaaS)
+vim.lsp.config.briefls = {
+  cmd = { 'briefls' },
+  filetypes = { 'brief' },
+  root_markers = { '.git' },
+  single_file_support = true,
+  on_attach = on_attach,
+  flags = {
+    debounce_text_changes = 150,
+  },
+  capabilities = {
+    workspace = {
+      didChangeWatchedFiles = {
+        dynamicRegistration = true,
+      },
+    },
+  },
+}
+
 -- Configure clangd (C/C++ Language Server)
 vim.lsp.config.clangd = {
   cmd = { 'clangd', '--background-index' },
@@ -174,7 +201,8 @@ vim.lsp.enable({
   "ts_ls",
   "pyright",
   "clangd",
-  "tinymist"
+  "tinymist",
+  "briefls",
 })
 
 -- Enhanced Diagnostic Configuration

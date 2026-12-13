@@ -2,8 +2,9 @@
 alias t=tmux
 alias ta='tmux attach -t'
 alias tn='tmux new -s'
-alias tks='tmux kill-server'
+alias tre='tmux kill-server'
 alias tsw='tmux switch -t'
+alias ts='tmux kill-session -t'
 
 # vim
 alias v='nvim'

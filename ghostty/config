@@ -1,15 +1,18 @@
 command = /opt/homebrew/bin/fish
-login-shell = false
 shell-integration = detect
 
 font-family = Anonymous Pro
 font-style = Bold
-font-size = 16
+font-style-italic = Regular
+font-style-bold-italic = Bold
+font-synthetic-style = false
+font-size = 18
 
 cursor-style = block
 mouse-hide-while-typing = true
 
 theme = iTerm2 Solarized Light
+macos-option-as-alt = true
 
 window-colorspace = "display-p3"
 window-padding-x = 5
