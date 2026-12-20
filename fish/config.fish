@@ -4,6 +4,7 @@ end
 
 set -U fish_greeting
 
+fish_add_path --path "$HOME/.avito/bin" "$HOME/.bend/bin"
 set -gx PATH $HOME/.asdf/shims $PATH
 
 source (brew --prefix)/opt/fzf/shell/key-bindings.fish
@@ -37,3 +38,8 @@ test -f "$HOME/.cargo/env.fish" && source "$HOME/.cargo/env.fish"
 
 set -gx PATH "$HOME/.local/share/bob/nvim-bin" $PATH
 export PATH="$HOME/.local/bin:$PATH"
+
+# ZVM
+set -gx ZVM_INSTALL "$HOME/.zvm/self"
+set -gx PATH $PATH "$HOME/.zvm/bin"
+set -gx PATH $PATH "$ZVM_INSTALL/"

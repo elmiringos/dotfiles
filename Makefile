@@ -7,7 +7,13 @@ brew-dump:
 brew-install:
 	brew bundle install --file=Brewfile
 
+.PHONY: sync-rex
+sync-rex:
+	bash rex/setup.sh
+
 sync-symlinks:
+	bash rex/setup.sh --offline
+	mkdir -p ~/.config/wezterm
 	ln -sf $(PWD)/wezterm.lua ~/.config/wezterm/wezterm.lua
 	mkdir -p ~/.config/ghostty
 	ln -sf $(PWD)/ghostty/config ~/.config/ghostty/config

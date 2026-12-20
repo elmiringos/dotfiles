@@ -7,7 +7,26 @@ info()    { echo "[info]  $*"; }
 success() { echo "[ok]    $*"; }
 warn()    { echo "[warn]  $*"; }
 
+# ── Progress bar ──────────────────────────────────────────────────────────────
+TOTAL_STEPS=9
+CURRENT_STEP=0
+
+step() {
+  CURRENT_STEP=$((CURRENT_STEP + 1))
+  local width=30
+  local filled=$(( CURRENT_STEP * width / TOTAL_STEPS ))
+  local empty=$(( width - filled ))
+  local bar=""
+  local i
+  for (( i = 0; i < filled; i++ )); do bar+="█"; done
+  for (( i = 0; i < empty;  i++ )); do bar+="░"; done
+  local pct=$(( CURRENT_STEP * 100 / TOTAL_STEPS ))
+  printf '\n\033[1;34m[%d/%d]\033[0m %s %3d%%  \033[1m%s\033[0m\n' \
+    "$CURRENT_STEP" "$TOTAL_STEPS" "$bar" "$pct" "$1"
+}
+
 # ── Homebrew ──────────────────────────────────────────────────────────────────
+step "Homebrew"
 if ! command -v brew &>/dev/null; then
   info "Installing Homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -21,6 +40,7 @@ else
 fi
 
 # ── Brew bundle ───────────────────────────────────────────────────────────────
+step "Brew packages"
 if [[ -f "$DOTFILES_DIR/Brewfile" ]]; then
   info "Installing packages from Brewfile..."
   brew bundle install --file="$DOTFILES_DIR/Brewfile"
@@ -30,11 +50,13 @@ else
 fi
 
 # ── Symlinks ──────────────────────────────────────────────────────────────────
+step "Symlinks"
 info "Creating symlinks..."
 make -C "$DOTFILES_DIR" sync-symlinks
 success "Symlinks created"
 
 # ── bob (Neovim version manager) ─────────────────────────────────────────────
+step "Neovim (bob)"
 if command -v bob &>/dev/null; then
   NVIM_VERSION="nightly"
   if ! bob list 2>/dev/null | grep -q "$NVIM_VERSION"; then
@@ -48,11 +70,13 @@ else
 fi
 
 # ── Neovim config ─────────────────────────────────────────────────────────────
+step "Neovim config"
 info "Configuring Neovim (minimal)..."
 make -C "$DOTFILES_DIR" nvim-configure-minimal
 success "Neovim configured"
 
 # ── asdf ──────────────────────────────────────────────────────────────────────
+step "asdf runtimes"
 ASDF_SH="$(brew --prefix asdf 2>/dev/null)/libexec/asdf.sh"
 if [[ -f "$ASDF_SH" ]]; then
   # shellcheck source=/dev/null
@@ -90,6 +114,7 @@ else
 fi
 
 # ── Rust (rustup) ─────────────────────────────────────────────────────────────
+step "Rust (rustup)"
 if command -v rustup &>/dev/null; then
   success "rustup already installed"
   rustup update stable
@@ -101,6 +126,7 @@ else
 fi
 
 # ── Tmux plugin manager ───────────────────────────────────────────────────────
+step "Tmux plugin manager"
 if [[ ! -d "$HOME/.tmux/plugins/tpm" ]]; then
   info "Installing tmux plugin manager..."
   git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
@@ -110,6 +136,7 @@ else
 fi
 
 # ── Fish shell ────────────────────────────────────────────────────────────────
+step "Fish shell"
 FISH_PATH="$(command -v fish 2>/dev/null || true)"
 if [[ -n "$FISH_PATH" ]]; then
   if ! grep -qF "$FISH_PATH" /etc/shells; then
