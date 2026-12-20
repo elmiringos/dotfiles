@@ -91,8 +91,8 @@ keymap('n', '[Q', '<cmd>cfirst<CR>zv', { desc = 'First changed file (qf)' })
 
 -- LSP Diagnostics
 keymap('n', '<leader>D', '<cmd>lua vim.diagnostic.open_float()<CR>', { desc = 'Show diagnostic' })
-keymap('n', '[d', '<cmd>lua vim.diagnostic.goto_prev()<CR>', { desc = 'Previous diagnostic' })
-keymap('n', ']d', '<cmd>lua vim.diagnostic.goto_next()<CR>', { desc = 'Next diagnostic' })
+keymap('n', '[d', function() vim.diagnostic.jump({ count = -vim.v.count1, float = true }) end, { desc = 'Previous diagnostic' })
+keymap('n', ']d', function() vim.diagnostic.jump({ count = vim.v.count1, float = true }) end, { desc = 'Next diagnostic' })
 keymap('n', '<leader>q', '<cmd>lua vim.diagnostic.setloclist()<CR>', { desc = 'Diagnostic location list' })
 
 -- Typst Preview
