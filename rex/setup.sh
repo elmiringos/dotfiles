@@ -35,7 +35,7 @@ apply_setting() {
 
 apply_setting terminal.typography.font 'Anonymous Pro'
 apply_setting terminal.typography.style Bold
-apply_setting terminal.typography.size 16
+apply_setting terminal.typography.size 18
 apply_setting interface.pane_padding.horizontal 5
 apply_setting terminal.colors.display_p3 true
 apply_setting terminal.cursor.style block
